@@ -4,12 +4,12 @@ A one-page static explainer. Everything is in `docs/index.html`; there is no bui
 
 ## What updates by itself
 
-"Latest headlines" loads from the public Hacker News search API on each visit. The verdict, cards, timeline and "Last checked" date are edited by hand.
+"Latest headlines" loads from the public Hacker News search API on each visit. A scheduled job re-checks the news every 6 hours and updates the timeline and "Last checked" date. The verdict is never changed by the job; that stays a human decision.
 
 ## Before launch
 
 1. Set `SIGNUP_URL` and `TIP_URL` in `docs/index.html` (buttons stay hidden while empty).
-2. Re-check the sources and update the "Last checked" date, which also appears on the share card.
+2. Re-check the sources. The "Last checked" date is updated by the scheduled job and also appears on the share card.
 3. Open every source link once.
 4. If you move to a custom domain, update `og:url` and `og:image`.
 
