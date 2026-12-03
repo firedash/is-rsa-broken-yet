@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is RSA Broken Yet?</title>
+<meta name="description" content="No. Here is what the November 2026 AI cryptography news actually said, with sources.">
+<meta property="og:title" content="Is RSA Broken Yet?">
+<meta property="og:description" content="No. Here is what actually happened, with sources.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://firedash.github.io/is-rsa-broken-yet/">
+<style>
+:root{--bg:#0b0d10;--panel:#15191f;--line:#2a313b;--text:#eef1f5;--dim:#9aa5b4;--ok:#4ade80;--warn:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:720px;margin:0 auto;padding:0 20px 60px}
+header{text-align:center;padding:56px 0 24px}
+h1{font-size:clamp(20px,5vw,28px);margin:0}
+.no{font-size:clamp(120px,38vw,260px);font-weight:900;line-height:1;color:var(--ok);letter-spacing:-.04em;margin:8px 0}
+h2{margin:0 0 12px;font-size:22px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:20px}
+.dim{color:var(--dim);font-size:14px}
+a{color:#7dd3fc}
+button,.btn{font:inherit;background:var(--text);color:var(--bg);border:0;border-radius:8px;padding:10px 16px;cursor:pointer;font-weight:600;text-decoration:none;display:inline-block}
+button.alt{background:transparent;color:var(--text);border:1px solid var(--line)}
+button[aria-pressed="true"]{background:var(--ok);color:var(--bg);border-color:var(--ok)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+input[type=range]{width:100%;accent-color:var(--ok)}
+.big{font-size:clamp(40px,11vw,64px);font-weight:800;margin:4px 0}
+sup{font-size:.55em}
+.bar{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--warn)}
+canvas{width:100%;height:auto;border-radius:10px;margin:14px 0;border:1px solid var(--line)}
+ol{list-style:none;padding:0;margin:0}
+li{border-left:2px solid var(--line);padding:0 0 16px 16px}
+li b{display:block}
+.tag{font-size:12px;font-weight:700;text-transform:uppercase;color:var(--ok)}
+.tag.r{color:var(--warn)}
+footer{margin-top:28px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Is RSA broken yet?</h1>
+  <div class="no">NO.</div>
+  <p>The November 2026 research is about a <em>different</em> kind of cryptography, and it isn't a practical break of that either.</p>
+  <p class="dim">Last checked by hand: <time datetime="2026-12-03">December 3, 2026</time>. Headlines below load live; the answer is reviewed by a person.</p>
+  <div class="row" style="justify-content:center">
+    <button id="share">Share this answer</button>
+    <a id="signup" class="btn" hidden>Email me if it changes</a>
+    <a id="tip" class="btn" hidden>Tip jar</a>
+  </div>
+</header>
+
+<section>
+  <h2>Latest headlines</h2>
+  <p class="dim">Loaded fresh on each visit from <a href="https://news.ycombinator.com">Hacker News</a> stories with more than 20 points. These are automatic and not fact-checked, and they don't change the answer above.</p>
+  <p id="newsStatus" aria-live="polite">Loading headlines…</p>
+  <ol id="news"></ol>
+</section>
+
+<section>
+  <h2>What actually happened</h2>
+  <p>On November 30, Anthropic published <a href="https://github.com/anthropics/formal-math/tree/main/lattices">four theoretical papers on lattice cryptography</a>, the math under the post-quantum standards ML-KEM and ML-DSA. One describes a faster quantum attack in theory. It needs large quantum computers, and its authors say the algorithms are not practical for the parameter sets of those standards.</p>
+  <p>It is still significant. The independent <a href="https://cirg.org/statements/1">Cryptography Incident Review Group</a> expects the attack to be improved, and advises continuing the move to post-quantum cryptography.</p>
+</section>
+
+<section>
+  <h2>The Galactic Meter</h2>
+  <p>The review group wrote that even 2<sup>1000</sup> quantum operations would be far below the attack's cost against the smallest standard settings. Drag to see how big that kind of number is.</p>
+  <div class="big" aria-live="polite">2<sup id="exp">1000</sup></div>
+  <p id="meaning" aria-live="polite"></p>
+  <input id="slider" type="range" min="20" max="1000" value="1000" aria-label="Power of two">
+  <p class="dim">Each step to the right doubles the work. The bar below is drawn by exponent, which flatters the small numbers enormously.</p>
+  <div class="bar"><i id="fill"></i></div>
+  <p class="dim">For scale: if each of roughly 10<sup>80</sup> atoms in the observable universe did 10<sup>18</sup> operations a second since the Big Bang, the total would be about 2<sup>384</sup>.</p>
+</section>
+
+<section>
+  <h2>How cooked is my crypto?</h2>
+  <div class="row" id="picks"></div>
+  <canvas id="card" width="1200" height="630" role="img"></canvas>
+  <p id="detail"></p>
+  <div class="row">
+    <button id="download">Download card</button>
+  </div>
+  <p class="dim">Never paste a private key or seed phrase into any "quantum checker", including one that looks like this page. This page asks for no input of that kind.</p>
+</section>
+
+<section>
+  <h2>Rumor vs. fact</h2>
+  <ol>
+    <li><span class="tag">Fact · Nov 16</span><b>Results go to independent cryptographers</b>Anthropic shared its findings ahead of publication. <a href="https://www.bleepingcomputer.com/news/security/anthropic-cryptography-disclosure-draws-backlash-after-rsa-panic/">BleepingComputer</a></li>
+    <li><span class="tag r">Speculation · Nov 25</span><b>"Bombshells" are hinted at</b>Scott Aaronson blogged that AI labs appeared to be sitting on major cryptography results. <a href="https://fortune.com/2026/12/01/elon-musk-rsa-encryption-rumor-anthropic-claude-post-quantum-lattice-cryptography/">Fortune</a></li>
+    <li><span class="tag r">Rumor · Nov 29</span><b>"RSA-2048 is cracked"</b>Elon Musk replied to a post making the claim, saying he had heard it from a few people. <a href="https://fortune.com/2026/12/01/elon-musk-rsa-encryption-rumor-anthropic-claude-post-quantum-lattice-cryptography/">Fortune</a></li>
+    <li><span class="tag">Fact · Nov 30</span><b>The papers appear, and they are about lattices</b>The review group's statement the same day calls the attack's scale "galactic". <a href="https://cirg.org/statements/1">CIRG</a></li>
+    <li><span class="tag">Fact · Dec 1</span><b>Backlash over the rollout</b>Critics said the weeks of hints let the rumor grow. <a href="https://www.bleepingcomputer.com/news/security/anthropic-cryptography-disclosure-draws-backlash-after-rsa-panic/">BleepingComputer</a></li>
+  </ol>
+</section>
+
+<section>
+  <h2>So what should I do?</h2>
+  <p>Nothing in a panic. Keep your software updated. If you run systems, list where you use RSA and elliptic-curve cryptography and plan the post-quantum move: NIST's transition plan <a href="https://fortune.com/2026/12/01/elon-musk-rsa-encryption-rumor-anthropic-claude-post-quantum-lattice-cryptography/">deprecates algorithms like RSA after 2030 and disallows them after 2035</a>.</p>
+</section>
+
+<footer class="dim">An independent explainer. Not affiliated with Anthropic, the Cryptography Incident Review Group or any outlet linked here. Not security advice for your specific system.</footer>
+</main>
+
+<script>
+// Fill these in before launch. A button stays hidden while its link is empty.
+const SIGNUP_URL = "";
+const TIP_URL = "";
+
+const $ = id => document.getElementById(id);
+for (const [id, url] of [["signup", SIGNUP_URL], ["tip", TIP_URL]]) {
+  if (url) { $(id).href = url; $(id).hidden = false; }
+}
+
+$("share").onclick = async () => {
+  const data = { title: "Is RSA Broken Yet?", text: "Is RSA broken yet? No.", url: location.href };
+  try {
+    if (navigator.share) await navigator.share(data);
+    else { await navigator.clipboard.writeText(data.text + " " + data.url); $("share").textContent = "Link copied"; }
+  } catch (e) {
+    if (e.name !== "AbortError") $("share").textContent = "Copy the address bar link";
+  }
+};
+
+async function loadNews() {
+  const since = Math.floor(Date.now() / 1000) - 30 * 86400;
+  const searches = ["cryptography", "post-quantum", "RSA encryption", "lattice"].map(async q => {
+    const params = new URLSearchParams({ query: q, tags: "story", hitsPerPage: "20",
+      restrictSearchableAttributes: "title", typoTolerance: "false",
+      numericFilters: `points>20,created_at_i>${since}` });
+    const res = await fetch("https://hn.algolia.com/api/v1/search_by_date?" + params,
+      { signal: AbortSignal.timeout(8000) });
+    if (!res.ok) throw new Error(res.status);
+    return (await res.json()).hits;
+  });
+  const results = await Promise.allSettled(searches);
+  const ok = results.filter(r => r.status === "fulfilled");
+  const unique = new Map(ok.flatMap(r => r.value).map(h => [h.objectID, h]));
+  const top = [...unique.values()].sort((a, b) => b.created_at_i - a.created_at_i).slice(0, 6);
+  for (const h of top) {
+    const li = document.createElement("li"), date = document.createElement("span"), a = document.createElement("a");
+    date.className = "tag r";
+    date.textContent = new Date(h.created_at_i * 1000).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+    a.textContent = h.title;
+    a.href = /^https?:\/\//.test(h.url || "") ? h.url : "https://news.ycombinator.com/item?id=" + encodeURIComponent(h.objectID);
+    a.rel = "noopener nofollow";
+    const b = document.createElement("b");
+    b.append(a);
+    li.append(date, b);
+    $("news").append(li);
+  }
+  $("newsStatus").textContent = top.length ? "" :
+    ok.length ? "No matching headlines in the past 30 days." : "Headlines couldn't be loaded right now.";
+}
+loadNews();
+
+const marks = [
+  [1000, "The review group's “even this would be far too little” figure."],
+  [385, "More than every atom in the universe could have done since the Big Bang."],
+  [266, "Roughly the number of atoms in the observable universe (about 10⁸⁰)."],
+  [128, "The classic benchmark for strong security: far out of reach by brute force."],
+  [80, "Enormous. About a million billion billion."],
+  [59, "More than the number of seconds since the Big Bang."],
+  [33, "More than the number of people on Earth."],
+  [20, "About a million. Your phone does this instantly."]
+];
+function meter() {
+  const n = +$("slider").value;
+  $("exp").textContent = n;
+  $("meaning").textContent = marks.find(m => n >= m[0])[1];
+  $("fill").style.width = (n / 10) + "%";
+}
+$("slider").oninput = meter;
+meter();
+
+const cards = [
+  { name: "RSA-2048", level: "RAW", note: "Not broken. Retirement is scheduled.",
+    detail: "No public break exists. A large enough quantum computer could break RSA, which is why it is being phased out. The November lattice papers are not about RSA." },
+  { name: "Elliptic curves", level: "RAW", note: "Not broken. Has a quantum expiry risk.",
+    detail: "The November lattice papers are not about elliptic curves. Like RSA, they are vulnerable to a large enough quantum computer." },
+  { name: "ML-KEM", level: "LIGHTLY SEARED", note: "No practical break. Confidence dented.",
+    detail: "The new theoretical attack targets the family of math underneath it, at a galactic cost for real settings. Reviewers expect improvements, so watch this one." },
+  { name: "ML-DSA", level: "LIGHTLY SEARED", note: "No practical break. Confidence dented.",
+    detail: "Same story as ML-KEM: structured lattices, no practical attack today, and reviewers expect the theory to improve." }
+];
+let current = cards[0];
+const canvas = $("card"), ctx = canvas.getContext("2d");
+function draw(c) {
+  current = c;
+  ctx.fillStyle = "#0b0d10"; ctx.fillRect(0, 0, 1200, 630);
+  ctx.textAlign = "center";
+  const line = (text, y, size, color) => {
+    do { ctx.font = `800 ${size}px system-ui, "Segoe UI", sans-serif`; size -= 2; }
+    while (ctx.measureText(text).width > 1100);
+    ctx.fillStyle = color; ctx.fillText(text, 600, y);
+  };
+  line("HOW COOKED IS MY CRYPTO?", 100, 40, "#9aa5b4");
+  line(c.name, 220, 90, "#eef1f5");
+  line(c.level, 375, 130, c.level === "RAW" ? "#4ade80" : "#fbbf24");
+  line(c.note, 470, 46, "#eef1f5");
+  line("As of December 3, 2026 · Is RSA Broken Yet?", 570, 28, "#9aa5b4");
+  canvas.setAttribute("aria-label", `${c.name}: ${c.level}. ${c.note}`);
+  $("detail").textContent = c.detail;
+  [...$("picks").children].forEach(b => b.setAttribute("aria-pressed", b.textContent === c.name));
+}
+for (const c of cards) {
+  const b = document.createElement("button");
+  b.className = "alt"; b.textContent = c.name; b.onclick = () => draw(c);
+  $("picks").append(b);
+}
+draw(current);
+$("download").onclick = () => {
+  const a = document.createElement("a");
+  a.download = current.name.toLowerCase().replace(/\W+/g, "-") + "-card.png";
+  a.href = canvas.toDataURL("image/png");
+  a.click();
+};
+</script>
+</body>
+</html>
