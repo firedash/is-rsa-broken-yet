@@ -4,11 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Is RSA Broken Yet?</title>
-<meta name="description" content="No. Here is what the November 2026 AI cryptography news actually said, with sources.">
+<meta name="description" content="No public break of RSA. What the late-2026 AI cryptography news and government warning actually said, with sources.">
 <meta property="og:title" content="Is RSA Broken Yet?">
 <meta property="og:description" content="No. Here is what actually happened, with sources.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://firedash.github.io/is-rsa-broken-yet/">
+<meta property="og:image" content="https://firedash.github.io/is-rsa-broken-yet/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Is RSA broken yet? No.">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--bg:#0b0d10;--panel:#15191f;--line:#2a313b;--text:#eef1f5;--dim:#9aa5b4;--ok:#4ade80;--warn:#fbbf24}
 *{box-sizing:border-box}
@@ -45,7 +50,7 @@ footer{margin-top:28px}
 <header>
   <h1>Is RSA broken yet?</h1>
   <div class="no">NO.</div>
-  <p>The November 2026 research is about a <em>different</em> kind of cryptography, and it isn't a practical break of that either.</p>
+  <p>No public break of RSA has been shown. But on December 2 the US government warned that AI discoveries affect <em>some</em> cryptography in use, so upgrading is now more urgent.</p>
   <p class="dim">Last checked by hand: <time datetime="2026-12-03">December 3, 2026</time>. Headlines below load live; the answer is reviewed by a person.</p>
   <div class="row" style="justify-content:center">
     <button id="share">Share this answer</button>
@@ -62,14 +67,20 @@ footer{margin-top:28px}
 </section>
 
 <section>
-  <h2>What actually happened</h2>
+  <h2>New: December 2–3</h2>
+  <p>The White House cyber office, NSA and CISA <a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">said AI companies have disclosed discoveries</a> that affect some cryptography in use, but do not present an immediate and widespread threat to it. The statement names no algorithm.</p>
+  <p>The Next Web <a href="https://thenextweb.com/news/nsa-encryption-guidance-elliptic-curves-rsa-bitcoin">reports that a companion NSA advisory flags elliptic curves other than P-384 and P-521</a>. It also reports that cryptographer Filippo Valsorda reads this as a warning that 256-bit curves such as P-256 and Curve25519 are likely broken or much weaker than thought. That is an inference, not a public demonstration.</p>
+</section>
+
+<section>
+  <h2>The November 30 research</h2>
   <p>On November 30, Anthropic published <a href="https://github.com/anthropics/formal-math/tree/main/lattices">four theoretical papers on lattice cryptography</a>, the math under the post-quantum standards ML-KEM and ML-DSA. One describes a faster quantum attack in theory. It needs large quantum computers, and its authors say the algorithms are not practical for the parameter sets of those standards.</p>
   <p>It is still significant. The independent <a href="https://cirg.org/statements/1">Cryptography Incident Review Group</a> expects the attack to be improved, and advises continuing the move to post-quantum cryptography.</p>
 </section>
 
 <section>
   <h2>The Galactic Meter</h2>
-  <p>The review group wrote that even 2<sup>1000</sup> quantum operations would be far below the attack's cost against the smallest standard settings. Drag to see how big that kind of number is.</p>
+  <p>This is about the November 30 lattice attack only. The review group wrote that even 2<sup>1000</sup> quantum operations would be far below the attack's cost against the smallest standard settings. Drag to see how big that kind of number is.</p>
   <div class="big" aria-live="polite">2<sup id="exp">1000</sup></div>
   <p id="meaning" aria-live="polite"></p>
   <input id="slider" type="range" min="20" max="1000" value="1000" aria-label="Power of two">
@@ -97,12 +108,15 @@ footer{margin-top:28px}
     <li><span class="tag r">Rumor · Nov 29</span><b>"RSA-2048 is cracked"</b>Elon Musk replied to a post making the claim, saying he had heard it from a few people. <a href="https://fortune.com/2026/12/01/elon-musk-rsa-encryption-rumor-anthropic-claude-post-quantum-lattice-cryptography/">Fortune</a></li>
     <li><span class="tag">Fact · Nov 30</span><b>The papers appear, and they are about lattices</b>The review group's statement the same day calls the attack's scale "galactic". <a href="https://cirg.org/statements/1">CIRG</a></li>
     <li><span class="tag">Fact · Dec 1</span><b>Backlash over the rollout</b>Critics said the weeks of hints let the rumor grow. <a href="https://www.bleepingcomputer.com/news/security/anthropic-cryptography-disclosure-draws-backlash-after-rsa-panic/">BleepingComputer</a></li>
+    <li><span class="tag">Fact · Dec 2</span><b>US agencies issue a warning</b>No immediate and widespread threat, they say, but upgrade expeditiously. <a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">CISA</a></li>
+    <li><span class="tag">Fact · Dec 2</span><b>Eight tech companies back faster migration</b>Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle. <a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography">Joint statement</a></li>
+    <li><span class="tag">Fact · Dec 3</span><b>Cloudflare moves its deadline up</b>Its target to be fully post-quantum moves from 2029 to 2027. <a href="https://blog.cloudflare.com/project-quantum-leap/">Cloudflare</a></li>
   </ol>
 </section>
 
 <section>
   <h2>So what should I do?</h2>
-  <p>Nothing in a panic. Keep your software updated. If you run systems, list where you use RSA and elliptic-curve cryptography and plan the post-quantum move: NIST's transition plan <a href="https://fortune.com/2026/12/01/elon-musk-rsa-encryption-rumor-anthropic-claude-post-quantum-lattice-cryptography/">deprecates algorithms like RSA after 2030 and disallows them after 2035</a>.</p>
+  <p>Nothing in a panic. Keep your software updated. If you run systems, list where you use RSA and elliptic-curve cryptography and start the post-quantum move now, beginning with long-lived signing keys and roots of trust. Use hybrid post-quantum key exchange where your software supports it. NIST's transition plan <a href="https://fortune.com/2026/12/01/elon-musk-rsa-encryption-rumor-anthropic-claude-post-quantum-lattice-cryptography/">deprecates algorithms like RSA after 2030 and disallows them after 2035</a>.</p>
 </section>
 
 <footer class="dim">An independent explainer. Not affiliated with Anthropic, the Cryptography Incident Review Group or any outlet linked here. Not security advice for your specific system.</footer>
@@ -181,9 +195,9 @@ meter();
 
 const cards = [
   { name: "RSA-2048", level: "RAW", note: "Not broken. Retirement is scheduled.",
-    detail: "No public break exists. A large enough quantum computer could break RSA, which is why it is being phased out. The November lattice papers are not about RSA." },
-  { name: "Elliptic curves", level: "RAW", note: "Not broken. Has a quantum expiry risk.",
-    detail: "The November lattice papers are not about elliptic curves. Like RSA, they are vulnerable to a large enough quantum computer." },
+    detail: "No public break exists. For long-lived keys, follow current official guidance on key sizes. A large enough quantum computer could break RSA, which is why it is being phased out. The November lattice papers are not about RSA." },
+  { name: "Elliptic curves", level: "WATCH CLOSELY", note: "No public break. 256-bit curves under scrutiny.",
+    detail: "The December 2 government statement names no algorithm. The NSA advisory reportedly flags curves other than P-384 and P-521. Plan to move off 256-bit curves early. Elliptic curves are also vulnerable to a large enough quantum computer." },
   { name: "ML-KEM", level: "LIGHTLY SEARED", note: "No practical break. Confidence dented.",
     detail: "The new theoretical attack targets the family of math underneath it, at a galactic cost for real settings. Reviewers expect improvements, so watch this one." },
   { name: "ML-DSA", level: "LIGHTLY SEARED", note: "No practical break. Confidence dented.",
