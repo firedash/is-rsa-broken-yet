@@ -4,7 +4,7 @@ A one-page static explainer. Everything is in `docs/index.html`; there is no bui
 
 ## What updates by itself
 
-"Latest headlines" loads from the public Hacker News search API on each visit. A scheduled job re-checks the news every 6 hours and updates the timeline and "Last checked" date. The verdict is never changed by the job; that stays a human decision.
+"Latest headlines" loads from the public Hacker News search API on each visit. A scheduled job re-checks the news every 6 hours and updates the timeline and "Last checked" date. The job also sets the verdict itself (NO / NOT SURE / YES) with no human review, using the evidence bar in its prompt, and pushes straight to `main`. Check the commit history if the verdict ever changes.
 
 ## Before launch
 
