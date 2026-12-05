@@ -51,7 +51,7 @@ footer{margin-top:28px}
   <h1>Is RSA broken yet?</h1>
   <div class="no">NO.</div>
   <p>No public break of RSA has been shown. But on December 2 the US government warned that AI discoveries affect <em>some</em> cryptography in use, so upgrading is now more urgent.</p>
-  <p class="dim">Last checked automatically: <time datetime="2026-12-04">December 4, 2026</time>. News is reviewed by an automated check every 6 hours; headlines below load live. The verdict is also set by that automated check, with no human review, so double-check anything important against the linked sources.</p>
+  <p class="dim">Last checked automatically: <time datetime="2026-12-05">December 5, 2026</time>. News is reviewed by an automated check every 6 hours; headlines below load live. The verdict is also set by that automated check, with no human review, so double-check anything important against the linked sources.</p>
   <div class="row" style="justify-content:center">
     <button id="share">Share this answer</button>
     <a id="signup" class="btn" hidden>Email me if it changes</a>
@@ -67,10 +67,12 @@ footer{margin-top:28px}
 </section>
 
 <section>
-  <h2>New: December 2–3</h2>
+  <h2>New: December 2–4</h2>
   <p>The White House cyber office, NSA and CISA <a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">said AI companies have disclosed discoveries</a> that affect some cryptography in use, but do not present an immediate and widespread threat to it. The statement names no algorithm.</p>
   <p>The Next Web <a href="https://thenextweb.com/news/nsa-encryption-guidance-elliptic-curves-rsa-bitcoin">reports that a companion NSA advisory flags elliptic curves other than P-384 and P-521</a>. It also reports that cryptographer Filippo Valsorda reads this as a warning that 256-bit curves such as P-256 and Curve25519 are likely broken or much weaker than thought. That is an inference, not a public demonstration.</p>
   <p>The same advisory keeps RSA in use. VentureBeat <a href="https://venturebeat.com/security/nsa-cites-ai-discoveries-in-encryption-warning-as-a-cryptographer-says-the-threat-may-not-require-quantum-computers">reports that it recommends 3072-bit RSA or P-384 for classical roots of trust</a>, and accepts that some legacy systems may need 2048-bit RSA. It does not say RSA is broken.</p>
+  <p>On December 3, the UK's National Cyber Security Centre confirmed that a new cryptographic discovery affects algorithms now in use, <a href="https://venturebeat.com/security/after-the-nsas-encryption-warning-a-former-navy-cryptologist-recommends-upgrading-key-exchange-before-digital-signatures">VentureBeat reports, citing The Record</a>. Its chief technology officer said it is "not in the same ballpark" as the November 30 lattice papers. Neither the NCSC nor the NSA has said which algorithms are affected.</p>
+  <p>On December 4, Google said Chrome will stop trusting certificate authority keys that use the P-256 elliptic curve from March 15, 2027, <a href="https://www.bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings">BleepingComputer reports</a>. Google ties this to speeding up its post-quantum move and does not say the curve is broken. Separately, Bruce Schneier <a href="https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html">wrote that a reliable source told him P-256 "was broken"</a>, adding that he does not know the details. That is one unnamed source, about an elliptic curve, with no published method. None of this is about RSA.</p>
 </section>
 
 <section>
@@ -113,6 +115,9 @@ footer{margin-top:28px}
     <li><span class="tag">Fact · Dec 2</span><b>The NSA advisory still lists RSA</b>It reportedly recommends 3072-bit RSA or P-384 for roots of trust and allows 2048-bit RSA on some legacy systems. <a href="https://venturebeat.com/security/nsa-cites-ai-discoveries-in-encryption-warning-as-a-cryptographer-says-the-threat-may-not-require-quantum-computers">VentureBeat</a></li>
     <li><span class="tag">Fact · Dec 2</span><b>Eight tech companies back faster migration</b>Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle. <a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography">Joint statement</a></li>
     <li><span class="tag">Fact · Dec 3</span><b>Cloudflare moves its deadline up</b>Its target to be fully post-quantum moves from 2029 to 2027. <a href="https://blog.cloudflare.com/project-quantum-leap/">Cloudflare</a></li>
+    <li><span class="tag">Fact · Dec 3</span><b>UK cyber agency confirms a separate discovery</b>The NCSC reportedly says a new, valid discovery affects algorithms in use, and that it is not the lattice research. It names no algorithm. <a href="https://venturebeat.com/security/after-the-nsas-encryption-warning-a-former-navy-cryptologist-recommends-upgrading-key-exchange-before-digital-signatures">VentureBeat</a></li>
+    <li><span class="tag r">Rumor · Dec 3–4</span><b>"P-256 was broken"</b>Bruce Schneier added to his blog post that a reliable source told him so. He does not know the details, and no method or demonstration is public. It is not a claim about RSA. <a href="https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html">Schneier on Security</a></li>
+    <li><span class="tag">Fact · Dec 4</span><b>Chrome sets a date to drop P-256 certificate authorities</b>From March 15, 2027, Chrome will stop trusting certificate authority keys that use ECDSA P-256. Google does not say the curve is broken. <a href="https://www.bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings">BleepingComputer</a></li>
   </ol>
 </section>
 
@@ -199,7 +204,7 @@ const cards = [
   { name: "RSA-2048", level: "RAW", note: "Not broken. Retirement is scheduled.",
     detail: "No public break exists. For long-lived keys, follow current official guidance on key sizes. A large enough quantum computer could break RSA, which is why it is being phased out. The November lattice papers are not about RSA." },
   { name: "Elliptic curves", level: "WATCH CLOSELY", note: "No public break. 256-bit curves under scrutiny.",
-    detail: "The December 2 government statement names no algorithm. The NSA advisory reportedly flags curves other than P-384 and P-521. Plan to move off 256-bit curves early. Elliptic curves are also vulnerable to a large enough quantum computer." },
+    detail: "The December 2 government statement names no algorithm. The NSA advisory reportedly flags curves other than P-384 and P-521, and Chrome will stop trusting P-256 certificate authority keys in March 2027. A claim that P-256 is broken rests on one unnamed source. Plan to move off 256-bit curves early. Elliptic curves are also vulnerable to a large enough quantum computer." },
   { name: "ML-KEM", level: "LIGHTLY SEARED", note: "No practical break. Confidence dented.",
     detail: "The new theoretical attack targets the family of math underneath it, at a galactic cost for real settings. Reviewers expect improvements, so watch this one." },
   { name: "ML-DSA", level: "LIGHTLY SEARED", note: "No practical break. Confidence dented.",
@@ -220,7 +225,7 @@ function draw(c) {
   line(c.name, 220, 90, "#eef1f5");
   line(c.level, 375, 130, c.level === "RAW" ? "#4ade80" : "#fbbf24");
   line(c.note, 470, 46, "#eef1f5");
-  line("As of December 4, 2026 · Is RSA Broken Yet?", 570, 28, "#9aa5b4");
+  line("As of December 5, 2026 · Is RSA Broken Yet?", 570, 28, "#9aa5b4");
   canvas.setAttribute("aria-label", `${c.name}: ${c.level}. ${c.note}`);
   $("detail").textContent = c.detail;
   [...$("picks").children].forEach(b => b.setAttribute("aria-pressed", b.textContent === c.name));
