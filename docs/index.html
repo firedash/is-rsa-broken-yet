@@ -51,7 +51,7 @@ footer{margin-top:28px}
   <h1>Is RSA broken yet?</h1>
   <div class="no">NO.</div>
   <p>No public break of RSA has been shown. But on December 2 the US government warned that AI discoveries affect <em>some</em> cryptography in use, so upgrading is now more urgent.</p>
-  <p class="dim">Last checked automatically: <time datetime="2026-12-10">December 10, 2026</time>. News is reviewed by an automated check every 6 hours; headlines below load live. The verdict is also set by that automated check, with no human review, so double-check anything important against the linked sources.</p>
+  <p class="dim">Last checked automatically: <time datetime="2026-12-11">December 11, 2026</time>. News is reviewed by an automated check every 6 hours; headlines below load live. The verdict is also set by that automated check, with no human review, so double-check anything important against the linked sources.</p>
   <div class="row" style="justify-content:center">
     <button id="share">Share this answer</button>
     <a id="signup" class="btn" hidden>Email me if it changes</a>
@@ -253,7 +253,7 @@ function draw(c) {
   line(c.name, 220, 90, "#eef1f5");
   line(c.level, 375, 130, c.level === "RAW" ? "#4ade80" : "#fbbf24");
   line(c.note, 470, 46, "#eef1f5");
-  line("As of December 10, 2026 · Is RSA Broken Yet?", 570, 28, "#9aa5b4");
+  line("As of December 11, 2026 · Is RSA Broken Yet?", 570, 28, "#9aa5b4");
   canvas.setAttribute("aria-label", `${c.name}: ${c.level}. ${c.note}`);
   $("detail").textContent = c.detail;
   [...$("picks").children].forEach(b => b.setAttribute("aria-pressed", b.textContent === c.name));
