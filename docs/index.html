@@ -271,7 +271,7 @@ function draw(c) {
   line(c.name, 220, 90, "#eef1f5");
   line(c.level, 375, 130, c.level === "RAW" ? "#4ade80" : "#fbbf24");
   line(c.note, 470, 46, "#eef1f5");
-  line("As of December 20, 2026 · Is RSA Broken Yet?", 570, 28, "#9aa5b4");
+  line("As of December 21, 2026 · Is RSA Broken Yet?", 570, 28, "#9aa5b4");
   canvas.setAttribute("aria-label", `${c.name}: ${c.level}. ${c.note}`);
   $("detail").textContent = c.detail;
   [...$("picks").children].forEach(b => b.setAttribute("aria-pressed", b.textContent === c.name));
